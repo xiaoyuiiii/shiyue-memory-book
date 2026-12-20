@@ -4,6 +4,7 @@ import Shelf from './components/Shelf'
 import { createSeedLibrary, designNewAlbum, getDemoPhotosForAlbum } from './data/shelf'
 import { readAllPhotos, writePhotos } from './lib/db'
 import { loadLegacyMeta, loadStoredLibrary, saveLibrary } from './lib/meta'
+import { playBookPlace, playBookPull } from './lib/sound'
 import type { AlbumRecord } from './types'
 
 const PULL_OUT_MS = 520
@@ -70,6 +71,7 @@ export default function App() {
 
   const handleOpenAlbum = (id: string) => {
     if (pullingId || activeId) return
+    playBookPull()
     setPullingId(id)
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     openTimer.current = window.setTimeout(() => {
@@ -81,6 +83,11 @@ export default function App() {
 
   const handleUpdateActiveAlbum = (updater: (album: AlbumRecord) => AlbumRecord) => {
     setLibrary((current) => (current ? current.map((album) => (album.id === activeId ? updater(album) : album)) : current))
+  }
+
+  const handleBackToShelf = () => {
+    playBookPlace()
+    setActiveId(null)
   }
 
   const handleCreateAlbum = () => {
@@ -122,7 +129,7 @@ export default function App() {
         demoPhotos={getDemoPhotosForAlbum(activeAlbum.id)}
         startOpen
         onUpdateAlbum={handleUpdateActiveAlbum}
-        onBack={() => setActiveId(null)}
+        onBack={handleBackToShelf}
       />
     )
   }

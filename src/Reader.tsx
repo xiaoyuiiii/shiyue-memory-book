@@ -19,8 +19,10 @@ import MobileBook, {
 } from './components/MobileBook'
 import PhotoDrawer from './components/PhotoDrawer'
 import RenameDialog from './components/RenameDialog'
-import { readAllPhotos, removePhoto, writePhotos } from './lib/db'
+import SoundToggle from './components/SoundToggle'
+import { readAllPhotos, removePhoto, updatePhotoCaption, writePhotos } from './lib/db'
 import { isSupportedImage, preparePhoto } from './lib/images'
+import { playPageTurn } from './lib/sound'
 import type { AlbumRecord, BookMeta, PhotoItem, StoredPhoto, ToastMessage } from './types'
 
 const FLIP_MS = 960
@@ -223,6 +225,7 @@ export default function Reader({ album, demoPhotos, startOpen = false, onUpdateA
     if (turningRef.current || mobileTurningRef.current) return
     if (isMobileUi) {
       if (mobileIndex >= mobilePageCount - 1) return
+      playPageTurn('next')
       const state: MobileTurning = { from: mobileIndex, to: mobileIndex + 1, dir: 'next' }
       mobileTurningRef.current = state
       setMobileTurning(state)
@@ -231,6 +234,7 @@ export default function Reader({ album, demoPhotos, startOpen = false, onUpdateA
       return
     }
     if (flipped >= leafCount) return
+    playPageTurn('next')
     const state: TurningState = { index: flipped, dir: 'next' }
     turningRef.current = state
     setTurning(state)
@@ -242,6 +246,7 @@ export default function Reader({ album, demoPhotos, startOpen = false, onUpdateA
     if (turningRef.current || mobileTurningRef.current) return
     if (isMobileUi) {
       if (mobileIndex <= 0) return
+      playPageTurn('prev')
       const state: MobileTurning = { from: mobileIndex, to: mobileIndex - 1, dir: 'prev' }
       mobileTurningRef.current = state
       setMobileTurning(state)
@@ -250,6 +255,7 @@ export default function Reader({ album, demoPhotos, startOpen = false, onUpdateA
       return
     }
     if (flipped <= 0) return
+    playPageTurn('prev')
     const state: TurningState = { index: flipped - 1, dir: 'prev' }
     turningRef.current = state
     setTurning(state)
@@ -364,6 +370,20 @@ export default function Reader({ album, demoPhotos, startOpen = false, onUpdateA
     setMeta((current) => ({ ...current, order: current.order.filter((photoId) => photoId !== id) }))
     if (target.url.startsWith('blob:')) URL.revokeObjectURL(target.url)
     notify('已从相册里取下这张照片', 'info')
+  }
+
+  const handleRenamePhotoCaption = async (id: string, caption: string) => {
+    const normalized = caption.trim().replace(/\s+/g, ' ')
+    const target = photosRef.current.find((photo) => photo.id === id)
+    if (!target || !normalized || target.caption === normalized) return
+    try {
+      await updatePhotoCaption(id, normalized)
+    } catch {
+      notify('这个题注没能保存，请再试一次', 'error')
+      return
+    }
+    setPhotos((current) => current.map((photo) => (photo.id === id ? { ...photo, caption: normalized } : photo)))
+    notify('照片题注已更新', 'ok')
   }
 
   const handleReorderPhotos = (from: number, to: number) => {
@@ -504,6 +524,7 @@ export default function Reader({ album, demoPhotos, startOpen = false, onUpdateA
         </button>
 
         <div className="topbar-actions">
+          <SoundToggle />
           <button type="button" className="button-dark" onClick={() => setDrawerOpen(true)}>
             <Images size={17} strokeWidth={1.7} aria-hidden="true" />
             <span className="button-label">照片匣</span>
@@ -631,6 +652,7 @@ export default function Reader({ album, demoPhotos, startOpen = false, onUpdateA
         onAddPhotos={openPicker}
         onDelete={(id) => void handleDeletePhoto(id)}
         onReorder={handleReorderPhotos}
+        onRenamePhoto={(id, caption) => void handleRenamePhotoCaption(id, caption)}
       />
 
       {renameOpen && (

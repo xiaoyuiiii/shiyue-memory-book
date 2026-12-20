@@ -390,8 +390,19 @@
   }
 
   .drawer-item-actions {
+    gap: 0;
     opacity: 1;
     transform: none;
+  }
+
+  .drawer-item-actions .mini-button {
+    width: 30px;
+    height: 30px;
+  }
+
+  .drawer-caption-input {
+    height: 34px;
+    font-size: 16px;
   }
 
   .drawer-footer {

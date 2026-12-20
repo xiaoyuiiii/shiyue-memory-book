@@ -1,4 +1,4 @@
-import { useEffect, useState, type DragEvent } from 'react'
+import { useEffect, useRef, useState, type DragEvent } from 'react'
 import {
   ArrowDown,
   ArrowUp,
@@ -6,6 +6,7 @@ import {
   ImagePlus,
   Info,
   LockKeyhole,
+  Pencil,
   Trash2,
   X,
 } from 'lucide-react'
@@ -20,6 +21,7 @@ interface PhotoDrawerProps {
   onAddPhotos: () => void
   onDelete: (id: string) => void
   onReorder: (from: number, to: number) => void
+  onRenamePhoto: (id: string, caption: string) => void
 }
 
 const MIME_DRAG = 'application/x-shiyue-photo'
@@ -33,16 +35,50 @@ export default function PhotoDrawer({
   onAddPhotos,
   onDelete,
   onReorder,
+  onRenamePhoto,
 }: PhotoDrawerProps) {
   const [draggedId, setDraggedId] = useState<string | null>(null)
   const [overId, setOverId] = useState<string | null>(null)
+  const [editingId, setEditingId] = useState<string | null>(null)
+  const [captionDraft, setCaptionDraft] = useState('')
+  const editingIdRef = useRef<string | null>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     if (!open) {
       setDraggedId(null)
       setOverId(null)
+      editingIdRef.current = null
+      setEditingId(null)
     }
   }, [open])
+
+  useEffect(() => {
+    if (!editingId) return
+    const timer = window.setTimeout(() => {
+      inputRef.current?.focus()
+      inputRef.current?.select()
+    }, 30)
+    return () => window.clearTimeout(timer)
+  }, [editingId])
+
+  const beginCaptionEdit = (photo: PhotoItem) => {
+    if (!editable) return
+    editingIdRef.current = photo.id
+    setCaptionDraft(photo.caption)
+    setEditingId(photo.id)
+  }
+
+  const finishCaptionEdit = (save: boolean) => {
+    const id = editingIdRef.current
+    if (!id) return
+    editingIdRef.current = null
+    const value = captionDraft.trim().replace(/\s+/g, ' ')
+    setEditingId(null)
+    if (!save || !value) return
+    const photo = items.find((item) => item.id === id)
+    if (photo && value !== photo.caption) onRenamePhoto(id, value)
+  }
 
   const handleDragStart = (event: DragEvent<HTMLDivElement>, id: string) => {
     if (!editable) {
@@ -110,8 +146,8 @@ export default function PhotoDrawer({
         {editable && items.length > 0 && (
           <p className="drawer-hint">
             <GripVertical size={13} strokeWidth={1.8} />
-            <span className="drawer-hint-desktop">拖动排序，或用右侧箭头调整书页顺序</span>
-            <span className="drawer-hint-touch">用右侧箭头调整书页顺序</span>
+            <span className="drawer-hint-desktop">拖动排序 · 箭头调页序 · 铅笔改题注</span>
+            <span className="drawer-hint-touch">用右侧箭头调页序 · 铅笔改题注</span>
           </p>
         )}
 
@@ -123,9 +159,10 @@ export default function PhotoDrawer({
                 'drawer-item',
                 draggedId === photo.id ? 'is-dragging' : '',
                 overId === photo.id ? 'is-drop-target' : '',
+                editingId === photo.id ? 'is-editing' : '',
                 editable ? '' : 'is-readonly',
               ].join(' ')}
-              draggable={editable}
+              draggable={editable && editingId !== photo.id}
               onDragStart={(event) => handleDragStart(event, photo.id)}
               onDragOver={(event) => handleDragOver(event, photo.id)}
               onDrop={(event) => handleDrop(event, photo.id)}
@@ -141,12 +178,44 @@ export default function PhotoDrawer({
                 <span className="drawer-page-no">{String(index + 1).padStart(2, '0')}</span>
               </div>
               <div className="drawer-item-text">
-                <span className="drawer-item-name">{photo.caption}</span>
+                {editingId === photo.id ? (
+                  <input
+                    ref={inputRef}
+                    className="drawer-caption-input"
+                    type="text"
+                    value={captionDraft}
+                    maxLength={24}
+                    placeholder="给这张照片起个名字…"
+                    aria-label="照片题注"
+                    spellCheck={false}
+                    autoComplete="off"
+                    onChange={(event) => setCaptionDraft(event.target.value)}
+                    onBlur={() => finishCaptionEdit(true)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter') {
+                        event.preventDefault()
+                        finishCaptionEdit(true)
+                      } else if (event.key === 'Escape') {
+                        event.preventDefault()
+                        event.stopPropagation()
+                        finishCaptionEdit(false)
+                      }
+                    }}
+                  />
+                ) : (
+                  <span className="drawer-item-name">{photo.caption}</span>
+                )}
                 <span className="drawer-item-sub">
-                  {photo.isDemo ? '示例片刻' : editable ? `第 ${index + 1} 页` : photo.name}
+                  {editingId === photo.id
+                    ? 'Enter 保存 · Esc 取消'
+                    : photo.isDemo
+                      ? '示例片刻'
+                      : editable
+                        ? `第 ${index + 1} 页`
+                        : photo.name}
                 </span>
               </div>
-              {editable && (
+              {editable && editingId !== photo.id && (
                 <div className="drawer-item-actions">
                   <button
                     type="button"
@@ -167,6 +236,15 @@ export default function PhotoDrawer({
                     onClick={() => onReorder(index, index + 1)}
                   >
                     <ArrowDown size={15} strokeWidth={1.7} />
+                  </button>
+                  <button
+                    type="button"
+                    className="mini-button mini-edit"
+                    title="修改照片题注"
+                    aria-label="修改照片题注"
+                    onClick={() => beginCaptionEdit(photo)}
+                  >
+                    <Pencil size={14} strokeWidth={1.7} />
                   </button>
                   <button
                     type="button"

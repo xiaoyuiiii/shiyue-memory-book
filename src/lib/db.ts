@@ -68,3 +68,25 @@ export async function removePhoto(id: string): Promise<void> {
   tx.objectStore(STORE).delete(id)
   await transactionDone(tx)
 }
+
+/** Rename only the caption, leaving the original image blob and album untouched. */
+export async function updatePhotoCaption(id: string, caption: string): Promise<void> {
+  const db = await openDB()
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite')
+    const store = tx.objectStore(STORE)
+    const request = store.get(id) as IDBRequest<StoredPhoto | undefined>
+    request.onsuccess = () => {
+      const record = request.result
+      if (!record) {
+        tx.abort()
+        reject(new Error('Photo not found'))
+        return
+      }
+      store.put({ ...record, caption })
+    }
+    tx.oncomplete = () => resolve()
+    tx.onerror = () => reject(tx.error ?? new Error('Unable to update caption'))
+    tx.onabort = () => reject(tx.error ?? new Error('Caption update aborted'))
+  })
+}

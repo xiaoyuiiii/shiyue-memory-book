@@ -3,6 +3,7 @@ import { BookOpen, Plus } from 'lucide-react'
 import { SHELF_CAPACITY } from '../data/shelf'
 import type { AlbumRecord, AlbumTheme } from '../types'
 import { Sunburst } from './Ornaments'
+import SoundToggle from './SoundToggle'
 
 interface ShelfProps {
   albums: AlbumRecord[]
@@ -187,6 +188,7 @@ export default function Shelf({ albums, pullingId, onOpenAlbum, onCreateAlbum }:
         <span className="shelf-footer-mark">✦</span>
         <span className="shelf-footer-line" />
       </footer>
+      <SoundToggle className="shelf-sound-toggle" />
     </div>
   )
 }
