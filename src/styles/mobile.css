@@ -1,0 +1,544 @@
+/* ───────────────────────────── Phone single-page reader ───────────────────────────── */
+
+.mobile-book {
+  position: relative;
+  z-index: 2;
+  width: var(--pw);
+  height: var(--bh);
+  perspective: 1900px;
+  perspective-origin: 50% 45%;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The little stack of paper peeking out under the right and bottom edges. */
+.mobile-book::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 2px;
+  right: -5px;
+  bottom: -6px;
+  z-index: 0;
+  border-radius: 4px 8px 8px 4px;
+  background: repeating-linear-gradient(180deg, #eadfc8 0 1.4px, #beaa8b 1.4px 2px, #e4d6ba 2px 3px);
+  box-shadow:
+    4px 4px 0 -1px #cbb99a,
+    6px 6px 0 -2px #99866b,
+    0 24px 48px rgba(0, 0, 0, 0.62);
+  pointer-events: none;
+}
+
+.mobile-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 6px 7px 7px 6px;
+  background: #f3ead8;
+  box-shadow:
+    0 22px 44px -14px rgba(0, 0, 0, 0.72),
+    0 6px 16px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(255, 247, 224, 0.16);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+}
+
+.mobile-sheet.is-current {
+  pointer-events: auto;
+}
+
+.mobile-sheet.is-under {
+  pointer-events: none;
+}
+
+.mobile-sheet.is-overlay {
+  z-index: 6;
+  pointer-events: none;
+  animation-duration: var(--mflip-ms, 720ms);
+  animation-timing-function: cubic-bezier(0.38, 0.06, 0.2, 1);
+  animation-fill-mode: both;
+}
+
+.mobile-sheet.is-overlay.turn-next {
+  animation-name: mobileTurnOut;
+}
+
+.mobile-sheet.is-overlay.turn-prev {
+  animation-name: mobileTurnIn;
+}
+
+.mobile-book.is-turning .mobile-sheet {
+  pointer-events: none;
+}
+
+.mobile-sheet.is-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.mobile-sheet.is-overlay.turn-next::after {
+  background: linear-gradient(90deg, rgba(24, 14, 6, 0.6) 0%, rgba(24, 14, 6, 0.15) 36%, transparent 68%);
+  animation: shadeLift var(--mflip-ms, 720ms) cubic-bezier(0.38, 0.06, 0.2, 1) both;
+}
+
+.mobile-sheet.is-overlay.turn-prev::after {
+  background: linear-gradient(90deg, rgba(24, 14, 6, 0.58) 0%, rgba(24, 14, 6, 0.16) 38%, transparent 68%);
+  animation: shadeLand var(--mflip-ms, 720ms) cubic-bezier(0.38, 0.06, 0.2, 1) both;
+}
+
+@keyframes mobileTurnOut {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes mobileTurnIn {
+  from {
+    transform: rotateY(-180deg);
+  }
+  to {
+    transform: rotateY(0deg);
+  }
+}
+
+/* Keep small type comfortable when a single page is only ~300 CSS pixels wide. */
+.mobile-book .page-running {
+  font-size: clamp(9.5px, calc(var(--bh) * 0.019), 11.5px);
+  letter-spacing: 0.24em;
+  margin-bottom: calc(var(--bh) * 0.02);
+}
+
+.mobile-book .photo-caption {
+  gap: 7px;
+  padding-top: calc(var(--bh) * 0.026);
+}
+
+.mobile-book .caption-rule {
+  width: 16px;
+}
+
+.mobile-book .caption-text {
+  font-size: clamp(11.5px, calc(var(--bh) * 0.0225), 13px);
+  letter-spacing: 0.075em;
+}
+
+.mobile-book .caption-date {
+  font-size: clamp(12px, calc(var(--bh) * 0.024), 14px);
+}
+
+.mobile-book .page-number {
+  font-size: clamp(12px, calc(var(--bh) * 0.024), 15px);
+}
+
+.mobile-book .page-edge-mark {
+  font-size: 10px;
+}
+
+.mobile-book .paper-button {
+  min-height: 44px;
+  height: auto;
+  padding: 10px 20px;
+  font-size: 13px;
+}
+
+.mobile-book .paper-copy {
+  font-size: clamp(12px, calc(var(--bh) * 0.022), 14px);
+}
+
+.mobile-book .paper-privacy {
+  font-size: clamp(10px, calc(var(--bh) * 0.0175), 11.5px);
+}
+
+.mobile-book .paper-eyebrow {
+  font-size: clamp(10px, calc(var(--bh) * 0.0195), 12px);
+}
+
+.mobile-book .bookplate-exlibris {
+  font-size: clamp(10px, calc(var(--bh) * 0.022), 12px);
+}
+
+.mobile-book .bookplate-label {
+  font-size: clamp(9.5px, calc(var(--bh) * 0.018), 11px);
+}
+
+.mobile-book .bookplate-line {
+  font-size: clamp(10.5px, calc(var(--bh) * 0.019), 11.5px);
+}
+
+.mobile-book .bookplate-meta {
+  font-size: clamp(8.5px, calc(var(--bh) * 0.016), 10px);
+}
+
+.mobile-book .inside-cover-foot,
+.mobile-book .closing-foot {
+  font-size: clamp(9px, calc(var(--bh) * 0.017), 10.5px);
+}
+
+.mobile-book .closing-meta {
+  font-size: clamp(10px, calc(var(--bh) * 0.018), 11.5px);
+}
+
+.mobile-book img {
+  -webkit-touch-callout: none;
+}
+
+/* ───────────────────────────── Mobile layout ───────────────────────────── */
+
+@media (max-width: 760px), (hover: none) and (pointer: coarse), (max-height: 500px) and (max-width: 950px) {
+  :root {
+    --pw: min(calc(100vw - 24px), calc((100vh - 210px) * 0.7), 420px);
+    --pw: min(calc(100vw - 24px), calc((100dvh - 210px) * 0.7), 420px);
+    --bh: calc(var(--pw) / 0.7);
+    --mflip-ms: 720ms;
+  }
+
+  html,
+  body {
+    overscroll-behavior: none;
+  }
+
+  .topbar {
+    height: 64px;
+    padding: 0 12px;
+  }
+
+  .topbar::before {
+    inset: 0 0 -40px 0;
+  }
+
+  .brand {
+    gap: 8px;
+    padding: 2px;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-name {
+    font-size: 19px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .title-chip {
+    top: 86px;
+    height: 36px;
+    max-width: min(86vw, 360px);
+    padding: 0 14px;
+    gap: 7px;
+    background: rgba(22, 16, 11, 0.8);
+    border-color: rgba(226, 188, 128, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 240, 210, 0.06),
+      0 8px 22px -12px rgba(0, 0, 0, 0.75);
+  }
+
+  .title-chip-label {
+    display: none;
+  }
+
+  .title-chip-value {
+    min-width: 0;
+    font-size: 14px;
+  }
+
+  .button-label {
+    display: none;
+  }
+
+  .button-dark {
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+
+  .topbar-actions .button-gold {
+    padding: 0 13px;
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .book-stage,
+  .book-stage.is-mobile {
+    padding: 0;
+  }
+
+  .book-stage.is-mobile::before {
+    top: 50%;
+    width: calc(var(--pw) * 2.35);
+    height: calc(var(--bh) * 1.08);
+  }
+
+  .stage-side-note {
+    display: none;
+  }
+
+  .stage-aura {
+    bottom: calc(50% - var(--bh) / 2 - 50px);
+    width: calc(var(--pw) * 1.72);
+    max-width: none;
+    height: 110px;
+    filter: blur(10px);
+  }
+
+  .bottom-dock {
+    padding: 0 10px calc(10px + env(safe-area-inset-bottom));
+    gap: 6px;
+  }
+
+  .book-controls {
+    width: min(520px, calc(100vw - 20px));
+    padding: 7px 8px;
+    gap: 8px;
+  }
+
+  .nav-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .progress-mode {
+    display: none;
+  }
+
+  .progress-page {
+    font-size: 12.5px;
+  }
+
+  .progress-track {
+    margin-bottom: 4px;
+  }
+
+  .stage-hint {
+    gap: 4px;
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+
+  .stage-hint i {
+    width: 2.5px;
+    height: 2.5px;
+    margin: 0 4px;
+  }
+
+  .toast {
+    top: 112px;
+    max-width: calc(100vw - 24px);
+    padding: 9px 15px;
+    font-size: 12px;
+  }
+
+  .rename-card {
+    padding: 24px 20px 22px;
+    border-radius: 18px;
+  }
+
+  .rename-heading {
+    font-size: 22px;
+  }
+
+  .rename-subtitle {
+    font-size: 12.5px;
+  }
+
+  .rename-field input {
+    height: 52px;
+    font-size: 19px;
+  }
+
+  .rename-suggestions {
+    gap: 6px;
+  }
+
+  .suggestion-chip {
+    padding: 5px 9px;
+    font-size: 11.5px;
+  }
+
+  .rename-actions {
+    margin-top: 22px;
+  }
+
+  .photo-drawer {
+    width: min(390px, 100vw);
+  }
+
+  .drawer-hint-desktop {
+    display: none;
+  }
+
+  .drawer-hint-touch {
+    display: inline;
+  }
+
+  .drawer-item-actions {
+    opacity: 1;
+    transform: none;
+  }
+
+  .drawer-footer {
+    padding-bottom: 13px;
+  }
+
+  .drawer-cta {
+    padding-bottom: 16px;
+  }
+
+  .drop-card {
+    padding: 40px 24px 36px;
+  }
+}
+
+/* ───────────────────────────── Phone landscape ───────────────────────────── */
+
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 1000px) {
+  :root {
+    --pw: min(calc(100vw - 24px), calc((100vh - 126px) * 0.7), 420px);
+    --pw: min(calc(100vw - 24px), calc((100dvh - 126px) * 0.7), 420px);
+    --bh: calc(var(--pw) / 0.7);
+  }
+
+  .topbar {
+    height: 48px;
+    padding: 0 16px;
+  }
+
+  .topbar::before {
+    inset: 0 0 -14px 0;
+  }
+
+  .brand {
+    gap: 7px;
+    padding: 0;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-name {
+    font-size: 18px;
+  }
+
+  .title-chip {
+    top: 50%;
+    height: 34px;
+    max-width: min(36vw, 300px);
+    padding: 0 13px;
+    background: rgba(22, 16, 11, 0.62);
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+
+  .topbar-actions .button-dark,
+  .topbar-actions .button-gold {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .bottom-dock {
+    padding: 0 10px calc(6px + env(safe-area-inset-bottom));
+    gap: 0;
+  }
+
+  .book-controls {
+    width: min(440px, calc(100vw - 24px));
+    padding: 5px 8px;
+    gap: 8px;
+  }
+
+  .nav-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .stage-hint {
+    display: none;
+  }
+
+  .toast {
+    top: 54px;
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .stage-aura {
+    bottom: calc(50% - var(--bh) / 2 - 42px);
+    height: 86px;
+  }
+
+  .rename-card {
+    width: min(470px, calc(100vw - 40px));
+    padding: 16px 22px 16px;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
+
+  .rename-top {
+    margin-bottom: 8px;
+  }
+
+  .rename-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .rename-heading {
+    font-size: 20px;
+  }
+
+  .rename-subtitle {
+    margin-top: 4px;
+    font-size: 12px;
+  }
+
+  .rename-label {
+    margin: 10px 0 5px;
+  }
+
+  .rename-field input {
+    height: 44px;
+    font-size: 18px;
+  }
+
+  .rename-suggestions {
+    margin-top: 9px;
+  }
+
+  .rename-actions {
+    margin-top: 10px;
+  }
+
+  .rename-actions .button-gold,
+  .rename-actions .button-ghost {
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-sheet.is-overlay {
+    animation-duration: 1ms !important;
+  }
+}

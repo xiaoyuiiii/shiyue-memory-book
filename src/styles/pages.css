@@ -1,0 +1,389 @@
+/* ───────────────────────────── Paper pages ───────────────────────────── */
+
+.paper-page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: var(--ink);
+  background-color: #f3ead8;
+  background-image:
+    radial-gradient(110% 80% at 28% 8%, rgba(255, 253, 244, 0.62) 0%, rgba(255, 252, 242, 0.12) 44%, transparent 68%),
+    linear-gradient(180deg, rgba(255, 250, 236, 0.18) 0%, transparent 26%, transparent 74%, rgba(150, 114, 70, 0.06) 100%);
+}
+
+.paper-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.paper-page.page-right::before {
+  background: linear-gradient(90deg, rgba(58, 36, 15, 0.3) 0%, rgba(58, 36, 15, 0.12) 2.4%, rgba(58, 36, 15, 0.035) 6.5%, transparent 13%, transparent 93%, rgba(108, 78, 38, 0.075) 100%);
+}
+
+.paper-page.page-left::before {
+  background: linear-gradient(270deg, rgba(58, 36, 15, 0.32) 0%, rgba(58, 36, 15, 0.13) 2.4%, rgba(58, 36, 15, 0.04) 6.5%, transparent 13%, transparent 93%, rgba(108, 78, 38, 0.085) 100%);
+}
+
+.paper-page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: var(--paper-grain);
+  background-size: 170px 170px;
+  opacity: 0.11;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.paper-page > * {
+  position: relative;
+  z-index: 2;
+}
+
+.page-right {
+  border-radius: 0 6px 6px 0;
+}
+
+.page-left {
+  border-radius: 6px 0 0 6px;
+}
+
+/* Photo page */
+
+.photo-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--bh) * 0.062) calc(var(--pw) * 0.105) calc(var(--bh) * 0.046);
+}
+
+.page-running {
+  max-width: 82%;
+  margin-bottom: calc(var(--bh) * 0.024);
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+  font-size: calc(var(--bh) * 0.0168);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  color: #9a8469;
+  opacity: 0.88;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.photo-figure {
+  margin: 0;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.photo-mat {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--bh) * 0.008) 0;
+}
+
+.photo-mat img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  padding: calc(var(--bh) * 0.011);
+  background: #fbf6e9;
+  border-radius: 1px;
+  box-shadow:
+    0 0 0 1px rgba(79, 55, 27, 0.12),
+    0 2px 4px rgba(47, 29, 12, 0.16),
+    0 16px 26px -14px rgba(47, 29, 12, 0.5);
+  -webkit-user-drag: none;
+}
+
+.photo-caption {
+  flex: none;
+  max-width: 100%;
+  padding-top: calc(var(--bh) * 0.028);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--pw) * 0.022);
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+  color: #5d4a37;
+  white-space: nowrap;
+}
+
+.caption-rule {
+  width: calc(var(--pw) * 0.055);
+  height: 1px;
+  flex: none;
+  background: linear-gradient(90deg, transparent, rgba(146, 112, 70, 0.7));
+}
+
+.caption-text {
+  font-size: calc(var(--bh) * 0.0215);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.caption-date {
+  flex: none;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: calc(var(--bh) * 0.0225);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #947d62;
+}
+
+.caption-date::before {
+  content: '·';
+  margin-right: 6px;
+  font-style: normal;
+  opacity: 0.65;
+}
+
+.page-number {
+  position: absolute;
+  bottom: calc(var(--bh) * 0.048);
+  z-index: 3;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: calc(var(--bh) * 0.024);
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: #9d896e;
+}
+
+.page-right .page-number {
+  right: calc(var(--pw) * 0.105);
+}
+
+.page-left .page-number {
+  left: calc(var(--pw) * 0.105);
+}
+
+.page-edge-mark {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--bh) * 0.05);
+  z-index: 3;
+  transform: translateX(-50%);
+  font-size: calc(var(--bh) * 0.013);
+  line-height: 1;
+  color: #b09672;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* End note page */
+
+.endnote-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12%;
+  text-align: center;
+}
+
+.endnote-sprig {
+  width: calc(var(--bh) * 0.135);
+  height: auto;
+  color: #a98a62;
+  opacity: 0.72;
+  margin-bottom: calc(var(--bh) * 0.04);
+}
+
+.endnote-quote {
+  margin: 0;
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+  font-weight: 500;
+  font-size: calc(var(--bh) * 0.031);
+  line-height: 2;
+  letter-spacing: 0.15em;
+  color: #5a4533;
+}
+
+.endnote-flourish {
+  width: 46%;
+  height: auto;
+  margin-top: calc(var(--bh) * 0.038);
+  color: #ad9168;
+  opacity: 0.8;
+}
+
+.endnote-label {
+  margin-top: calc(var(--bh) * 0.028);
+  font-family: 'Noto Serif SC', serif;
+  font-size: calc(var(--bh) * 0.017);
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+  color: #998165;
+}
+
+/* Empty & closing pages (right side of the book base) */
+
+.empty-page,
+.closing-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 11%;
+}
+
+.empty-inner,
+.closing-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+}
+
+.empty-sun,
+.closing-sun {
+  width: calc(var(--bh) * 0.1);
+  height: auto;
+  color: #b08e5e;
+  opacity: 0.88;
+}
+
+.paper-eyebrow {
+  margin-top: calc(var(--bh) * 0.024);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: calc(var(--bh) * 0.019);
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  color: #9a7d58;
+}
+
+.paper-heading {
+  margin: calc(var(--bh) * 0.024) 0 0;
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+  font-weight: 600;
+  font-size: calc(var(--bh) * 0.044);
+  line-height: 1.5;
+  letter-spacing: 0.09em;
+  color: #453322;
+}
+
+.paper-copy {
+  margin: calc(var(--bh) * 0.026) 0 0;
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+  font-weight: 500;
+  font-size: calc(var(--bh) * 0.021);
+  line-height: 1.95;
+  letter-spacing: 0.08em;
+  color: #77614a;
+}
+
+.paper-button {
+  pointer-events: auto;
+  margin-top: calc(var(--bh) * 0.044);
+  height: calc(var(--bh) * 0.07);
+  padding: 0 calc(var(--bh) * 0.042);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: 999px;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-weight: 500;
+  font-size: calc(var(--bh) * 0.0205);
+  letter-spacing: 0.07em;
+  color: #f5e6c8;
+  background: linear-gradient(140deg, #2e6458 0%, #1a473e 55%, #11342d 100%);
+  box-shadow:
+    0 12px 24px -10px rgba(22, 55, 47, 0.62),
+    inset 0 1px 0 rgba(255, 246, 220, 0.18);
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.paper-button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.paper-button:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.paper-privacy {
+  margin-top: calc(var(--bh) * 0.028);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: calc(var(--bh) * 0.0165);
+  letter-spacing: 0.06em;
+  color: #9b876d;
+}
+
+.closing-heading {
+  margin-top: calc(var(--bh) * 0.026);
+  line-height: 1.72;
+}
+
+.closing-flourish {
+  width: 46%;
+  height: auto;
+  margin-top: calc(var(--bh) * 0.035);
+  color: #a98c63;
+  opacity: 0.82;
+}
+
+.closing-book-title {
+  margin: calc(var(--bh) * 0.03) 0 0;
+  max-width: 86%;
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+  font-weight: 600;
+  font-size: calc(var(--bh) * 0.0255);
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  line-height: 1.5;
+  color: #6d5135;
+  overflow-wrap: anywhere;
+}
+
+.closing-meta {
+  margin: calc(var(--bh) * 0.015) 0 0;
+  font-size: calc(var(--bh) * 0.017);
+  letter-spacing: 0.1em;
+  color: #988168;
+}
+
+.closing-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--bh) * 0.052);
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  font-weight: 600;
+  font-size: calc(var(--bh) * 0.017);
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  color: #9c8466;
+  opacity: 0.78;
+}

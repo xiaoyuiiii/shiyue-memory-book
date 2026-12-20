@@ -1,0 +1,16 @@
+import ReactDOM from 'react-dom/client'
+import '@fontsource/cormorant-garamond/500.css'
+import '@fontsource/cormorant-garamond/600.css'
+import '@fontsource/cormorant-garamond/500-italic.css'
+import '@fontsource/noto-serif-sc/500.css'
+import '@fontsource/noto-serif-sc/600.css'
+import '@fontsource/noto-sans-sc/400.css'
+import '@fontsource/noto-sans-sc/500.css'
+import './styles/base.css'
+import './styles/stage-book.css'
+import './styles/pages.css'
+import './styles/ui.css'
+import './styles/mobile.css'
+import App from './App'
+
+ReactDOM.createRoot(document.getElementById('root')!).render(<App />)
