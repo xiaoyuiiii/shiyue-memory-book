@@ -1,0 +1,155 @@
+/* Cloth palettes shared by library spines and the pulled-out hardcover. */
+
+.theme-pine {
+  --cloth-1: #2f7060;
+  --cloth-2: #1a4b40;
+  --cloth-3: #0f342c;
+  --cloth-deep: #08241e;
+  --end-1: #1a473e;
+  --end-2: #0d2b26;
+  --end-3: #071c19;
+}
+
+.theme-ocean {
+  --cloth-1: #2f6a86;
+  --cloth-2: #1d4a63;
+  --cloth-3: #113345;
+  --cloth-deep: #091f2d;
+  --end-1: #1b4258;
+  --end-2: #0e2a3a;
+  --end-3: #071b27;
+}
+
+.theme-wine {
+  --cloth-1: #8a3f54;
+  --cloth-2: #5f2639;
+  --cloth-3: #3d1725;
+  --cloth-deep: #240b15;
+  --end-1: #4d2030;
+  --end-2: #30111e;
+  --end-3: #1b0811;
+}
+
+.theme-olive {
+  --cloth-1: #747b48;
+  --cloth-2: #515831;
+  --cloth-3: #363c1f;
+  --cloth-deep: #20240f;
+  --end-1: #474d29;
+  --end-2: #2d3219;
+  --end-3: #1a1e0e;
+}
+
+.theme-cocoa {
+  --cloth-1: #855a3c;
+  --cloth-2: #5d3a26;
+  --cloth-3: #3e2516;
+  --cloth-deep: #241208;
+  --end-1: #4e2e1c;
+  --end-2: #321b0f;
+  --end-3: #1c0d06;
+}
+
+.theme-slate {
+  --cloth-1: #596672;
+  --cloth-2: #3a4651;
+  --cloth-3: #26303a;
+  --cloth-deep: #131b22;
+  --end-1: #303b45;
+  --end-2: #1c252d;
+  --end-3: #0e151b;
+}
+
+.theme-terracotta {
+  --cloth-1: #b06343;
+  --cloth-2: #833f28;
+  --cloth-3: #592617;
+  --cloth-deep: #33120a;
+  --end-1: #6b3220;
+  --end-2: #482013;
+  --end-3: #281008;
+}
+
+.theme-plum {
+  --cloth-1: #744b7e;
+  --cloth-2: #4e2e5a;
+  --cloth-3: #341c3d;
+  --cloth-deep: #1d0d24;
+  --end-1: #40234b;
+  --end-2: #291533;
+  --end-3: #16091d;
+}
+
+.theme-amber {
+  --cloth-1: #a37a35;
+  --cloth-2: #735426;
+  --cloth-3: #4e3718;
+  --cloth-deep: #2b1c0a;
+  --end-1: #5e4421;
+  --end-2: #3f2c13;
+  --end-3: #241809;
+}
+
+.theme-moss {
+  --cloth-1: #557348;
+  --cloth-2: #384f31;
+  --cloth-3: #24351f;
+  --cloth-deep: #121f0f;
+  --end-1: #30442a;
+  --end-2: #1e2c19;
+  --end-3: #101a0d;
+}
+
+.theme-rose {
+  --cloth-1: #9b5262;
+  --cloth-2: #6b3344;
+  --cloth-3: #48202d;
+  --cloth-deep: #2a0f19;
+  --end-1: #582b39;
+  --end-2: #3a1923;
+  --end-3: #220d15;
+}
+
+.theme-sand {
+  --cloth-1: #8b7153;
+  --cloth-2: #614a34;
+  --cloth-3: #42301f;
+  --cloth-deep: #24170d;
+  --end-1: #513c28;
+  --end-2: #342417;
+  --end-3: #1d120a;
+}
+
+.theme-indigo {
+  --cloth-1: #344b82;
+  --cloth-2: #223564;
+  --cloth-3: #152346;
+  --cloth-deep: #0b142b;
+  --end-1: #1f3159;
+  --end-2: #111f3e;
+  --end-3: #09122a;
+}
+
+/* The reading desk follows whichever cloth-bound book was taken off the shelf. */
+.cover-front {
+  background: var(--cloth-deep);
+}
+
+.cover-cloth {
+  background-color: var(--cloth-3);
+  background-image:
+    radial-gradient(120% 80% at 82% 0%, rgba(255, 236, 192, 0.2) 0%, rgba(255, 236, 192, 0.04) 34%, transparent 56%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.024) 0px, rgba(255, 255, 255, 0.024) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.085) 0px, rgba(0, 0, 0, 0.085) 1px, transparent 1px, transparent 4px),
+    linear-gradient(148deg, var(--cloth-1) 0%, var(--cloth-2) 40%, var(--cloth-3) 68%, var(--cloth-deep) 100%);
+}
+
+.inside-cover {
+  background-color: var(--end-2);
+  background-image:
+    radial-gradient(120% 80% at 20% 0%, rgba(255, 227, 164, 0.14), transparent 46%),
+    radial-gradient(circle at 50% 50%, rgba(233, 200, 140, 0.145) 0 1.3px, transparent 1.9px),
+    linear-gradient(45deg, transparent 46%, rgba(233, 200, 140, 0.04) 46% 54%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, rgba(233, 200, 140, 0.04) 46% 54%, transparent 54%),
+    linear-gradient(145deg, var(--end-1) 0%, var(--end-2) 55%, var(--end-3) 100%);
+}

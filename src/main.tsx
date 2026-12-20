@@ -7,6 +7,8 @@ import './styles/stage-book.css'
 import './styles/pages.css'
 import './styles/ui.css'
 import './styles/mobile.css'
+import './styles/themes.css'
+import './styles/shelf.css'
 import App from './App'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(<App />)
