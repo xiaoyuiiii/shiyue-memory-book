@@ -2,9 +2,9 @@
 setlocal
 set "APP_DIR=%~dp0"
 set "APP_URL=http://127.0.0.1:4173/"
-set "BUNDLED_NODE=C:\Users\sigao\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe"
+set "DSH_NODE=%USERPROFILE%\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe"
 set "NODE_EXE=node"
-if exist "%BUNDLED_NODE%" set "NODE_EXE=%BUNDLED_NODE%"
+if exist "%DSH_NODE%" set "NODE_EXE=%DSH_NODE%"
 
 powershell -NoProfile -Command "try { $r = Invoke-WebRequest -Uri '%APP_URL%' -UseBasicParsing -TimeoutSec 2; if ($r.StatusCode -eq 200) { exit 0 } } catch {}; exit 1" >nul 2>nul
 if not errorlevel 1 (
@@ -19,7 +19,7 @@ if not exist "%APP_DIR%dist\index.html" (
 )
 
 where node >nul 2>nul
-if errorlevel 1 if not exist "%BUNDLED_NODE%" (
+if errorlevel 1 if not exist "%DSH_NODE%" (
   echo Node.js was not found. Please install Node.js 18 or newer.
   pause
   exit /b 1
